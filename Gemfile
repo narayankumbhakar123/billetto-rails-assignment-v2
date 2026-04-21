@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 7.2.3", ">= 7.2.3.1"
+gem "rails", "~> 8.1.3"
 # Avoid rdoc 6.4+ (pulls psych gem; needs libyaml to compile on Windows).
 gem "rdoc", "~> 6.3.3"
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
