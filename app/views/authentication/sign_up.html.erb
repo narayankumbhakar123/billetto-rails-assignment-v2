@@ -1,0 +1,21 @@
+<% content_for :title, "Sign up" %>
+
+<div class="auth-card">
+  <h1 class="auth-card__title">Create account</h1>
+  <% if clerk_embedded_ui_enabled? %>
+    <div
+      class="clerk-panel"
+      data-controller="clerk-ui"
+      data-clerk-ui-mode-value="sign-up"
+      data-clerk-ui-origin-value="<%= clerk_frontend_api_origin %>"
+      data-clerk-ui-publishable-key-value="<%= clerk_publishable_key %>"
+      data-clerk-ui-sign-in-url-value="<%= sign_in_url %>"
+      data-clerk-ui-fallback-url-value="<%= root_url %>"
+    ></div>
+  <% else %>
+    <p class="muted">Set <code>CLERK_PUBLISHABLE_KEY</code> in <code>.env</code> to load the embedded Clerk UI.</p>
+    <% if ENV["CLERK_SIGN_UP_URL"].present? %>
+      <p><%= link_to "Open Clerk sign-up", ENV.fetch("CLERK_SIGN_UP_URL"), class: "button" %></p>
+    <% end %>
+  <% end %>
+</div>

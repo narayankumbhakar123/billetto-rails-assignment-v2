@@ -1,0 +1,58 @@
+<div class="page">
+  <header class="page__header">
+    <div>
+      <h1>Events</h1>
+      <p class="muted">Pulled from the Billetto public events API and stored locally.</p>
+    </div>
+    <%= render "shared/auth_nav" %>
+  </header>
+
+  <% if @events.empty? %>
+    <p>No events yet. Run <code>bin/rails billetto:ingest</code> after configuring Billetto API keys, or load seeds.</p>
+  <% else %>
+    <ul class="event-grid">
+      <% @events.each do |event| %>
+        <li class="event-card">
+          <% if event.image_url.present? %>
+            <div class="event-card__image">
+              <%= image_tag event.image_url, alt: "", loading: "lazy" %>
+            </div>
+          <% end %>
+          <div class="event-card__body">
+            <h2 class="event-card__title"><%= event.title %></h2>
+            <% if event.starts_at.present? %>
+              <p class="event-card__meta"><%= l(event.starts_at, format: :long) %></p>
+            <% end %>
+            <% billetto_meta = [event.state, event.kind, event.currency].compact %>
+            <% if billetto_meta.any? %>
+              <p class="event-card__meta"><%= billetto_meta.join(" · ") %></p>
+            <% end %>
+            <% if event.availability.is_a?(Hash) && (event.availability["available"] || event.availability["status"]) %>
+              <p class="event-card__meta muted">
+                <% if event.availability["available"] %>Places: <%= event.availability["available"] %><% end %>
+                <% if event.availability["status"] %> · <%= event.availability["status"] %><% end %>
+              </p>
+            <% end %>
+            <% if event.public_url.present? %>
+              <p class="event-card__meta"><%= link_to "Tickets on Billetto", event.public_url, target: "_blank", rel: "noopener noreferrer", class: "event-card__external" %></p>
+            <% end %>
+            <% if event.description.present? %>
+              <p class="event-card__desc"><%= truncate(event.description, length: 220) %></p>
+            <% end %>
+            <div class="event-card__votes">
+              <span title="Upvotes">↑ <%= event.upvotes_count %></span>
+              <span title="Downvotes">↓ <%= event.downvotes_count %></span>
+              <span class="muted" title="Up minus down">Net <%= event.net_score %></span>
+            </div>
+            <% if clerk.user? %>
+              <%= button_to "👍 Up", vote_event_path(event_id: event.id, direction: "up"), method: :post, class: "button button--small" %>
+              <%= button_to "👎 Down", vote_event_path(event_id: event.id, direction: "down"), method: :post, class: "button button--secondary button--small" %>
+            <% else %>
+              <p class="muted">Sign in to vote.</p>
+            <% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>

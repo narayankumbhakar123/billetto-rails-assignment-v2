@@ -1,0 +1,22 @@
+<div class="auth">
+  <% if clerk.user? %>
+    <% if clerk_embedded_ui_enabled? %>
+      <div
+        class="clerk-user-mount"
+        data-controller="clerk-ui"
+        data-clerk-ui-mode-value="user-button"
+        data-clerk-ui-origin-value="<%= clerk_frontend_api_origin %>"
+        data-clerk-ui-publishable-key-value="<%= clerk_publishable_key %>"
+        data-clerk-ui-fallback-url-value="<%= root_url %>"
+      ></div>
+    <% else %>
+      <span class="muted">Signed in</span>
+      <% if ENV["CLERK_SIGN_OUT_URL"].present? %>
+        <%= link_to "Sign out", ENV.fetch("CLERK_SIGN_OUT_URL"), class: "button button--secondary" %>
+      <% end %>
+    <% end %>
+  <% else %>
+    <%= link_to "Sign in", sign_in_path, class: "button" %>
+    <%= link_to "Sign up", sign_up_path, class: "button button--secondary" %>
+  <% end %>
+</div>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" data-turbo="false">
+  <head>
+    <title><%= content_for?(:title) ? yield(:title) : "Sign in — Billetto" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%# Full-page reloads + Turbo Drive fight Clerk path routing (OAuth / session tasks) and remount the UI. %>
+    <meta name="turbo-cache-control" content="no-cache">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="auth-layout">
+    <% if flash[:notice].present? %>
+      <p class="flash flash--notice"><%= flash[:notice] %></p>
+    <% end %>
+    <% if flash[:alert].present? %>
+      <p class="flash flash--alert"><%= flash[:alert] %></p>
+    <% end %>
+    <%= link_to "← Back to events", root_path, class: "auth-layout__back" %>
+    <%= yield %>
+  </body>
+</html>
